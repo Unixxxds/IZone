@@ -1,16 +1,7 @@
-# flutter_application_1
+# IZone
 
-A new Flutter project.
+Это клиент Zone, только немного по другому
 
-## Getting Started
+Скачивай любой .torrent файл со своим фильмом или сериалом, и смотри его независимо от других 
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+А если фильм уже загрузили, то ищи его в поиске и смотри
