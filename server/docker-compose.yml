@@ -1,0 +1,42 @@
+services:
+  torrserver:
+    image: ghcr.io/yourok/torrserver:latest
+    container_name: izona-torrserver
+    restart: unless-stopped
+    volumes:
+      - torrserver_data:/opt/ts/config
+    environment:
+      - TS_PORT=8090
+      - TS_CONF_PATH=/opt/ts/config
+      - TS_TORR_DIR=/opt/ts/torrents
+      - TS_DONTKILL=1
+
+  stream-proxy:
+    build: ./proxy
+    container_name: izona-stream-proxy
+    restart: unless-stopped
+    depends_on:
+      - torrserver
+    environment:
+      - TORRSERVER_URL=http://torrserver:8090
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: izona-caddy
+    restart: unless-stopped
+    depends_on:
+      - stream-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - IZONA_DOMAIN=${IZONA_DOMAIN:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  torrserver_data:
+  caddy_data:
+  caddy_config:
